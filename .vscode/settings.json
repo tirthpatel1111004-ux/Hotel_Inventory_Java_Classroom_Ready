@@ -1,0 +1,14 @@
+{
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-25",
+            "path": "/Users/tirthpatel/.vscode/extensions/redhat.java-1.58.0-darwin-arm64/jre/25.0.4.1-macosx-aarch64",
+            "default": true
+        }
+    ],
+    "java.project.sourcePaths": ["server/src"],
+    "java.project.outputPath": "out",
+    "java.project.referencedLibraries": ["lib/**/*.jar"],
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4
+}

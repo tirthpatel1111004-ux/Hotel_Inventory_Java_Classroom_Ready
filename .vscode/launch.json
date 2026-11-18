@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Hotel Inventory Website (Java)",
+            "request": "launch",
+            "mainClass": "hotel.Main",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
