@@ -1,43 +1,88 @@
-# Hotel Inventory Management System — Web Version
+# Hotel Inventory Management System — COMP-296
 
-A working, local web-based prototype for COMP-296. It uses **Python 3 standard library** for the server and **SQLite** for persistent SQL storage. No pip installation, third-party packages, or internet connection is required.
+A small **Java web application** for hotel staff and managers. Open it in **Visual Studio Code**.
 
-## Run
+## Technology
 
-1. Install Python 3.9+ if not installed.
-2. Open a terminal inside this folder.
-3. Run `python3 app.py` (on Windows, `py app.py`).
-4. Open `http://127.0.0.1:8000` in a browser.
+| Layer | Technology | File to demonstrate |
+|---|---|---|
+| Browser screens | HTML | `client/*.html` |
+| Browser styling | CSS | `client/css/style.css` |
+| Browser interactions | JavaScript | `client/js/*.js` |
+| Web server | Java built-in HTTP Server | `server/src/hotel/Main.java` |
+| HTTP routes | Java | `server/src/hotel/Router.java` |
+| Business logic | Java | `server/src/hotel/auth`, `inventory`, `report`, `user` |
+| Database operations | Java JDBC | `server/src/hotel/data/MySqlRepository.java` |
+| SQL schema | MySQL | `database/schema.sql` |
+| Editor | Visual Studio Code | `.vscode/launch.json` |
 
-### Demo accounts (local use only)
+This is a **web application**, **not JavaFX**, and does not use Node.js or Python.
+
+## Start the website in VS Code — demo mode
+
+**Recommended if Java Language Support crashes:** Go to **Terminal → Run Task → Start Hotel Inventory Website**. This bypasses the Java extension, checks your JDK, compiles the code, and starts the server. See `START_HERE.md`.
+
+### Java Run and Debug (optional)
+
+
+1. Install **JDK 17+** and VS Code's **Extension Pack for Java**.
+2. Open this **entire extracted project folder** in VS Code (the folder containing `client`, `server`, `database`).
+3. Select **Run and Debug** → **Run Hotel Inventory Website (Java)**, or open `server/src/hotel/Main.java` and click **Run**.
+4. Read the address after `OPEN IN SAFARI` in the VS Code terminal/debug console.
+5. Open that address, usually **http://localhost:5000**, in Safari.
+6. Do not stop the Java run session while visiting the webpage.
+
+**Classroom demo credentials** (demo mode only):
 
 | Role | Employee ID | Password |
-| --- | --- | --- |
-| Manager | Tirth Patel | Tirth@1104 |
-| Staff | Staff | Staff2026 |
+|---|---|---|
+| Manager | `Tirth Patel` | `Tirth@1104` |
+| Staff | `Staff` | `Staff2026` |
 
-**Change these demo credentials before any deployment.** The app is intended for local coursework demonstration, not public internet hosting. Sessions live in memory and end on server restart. The database is saved as `hotel_inventory.db` in this folder. To reset demo data, stop the server and delete that file.
+**Demo mode uses temporary memory.** Changes do **not** survive a server restart. This is useful for testing the website without setting up MySQL, but it is **not evidence that MySQL is connected**.
 
-## Functionality
+## MySQL mode — persistent records
 
-- Staff: log in, view inventory, search by item/category, update quantities, view low-stock items.
-- Manager: all staff actions plus add/edit items, category reports, employee creation, activity history, downloadable CSV exports.
-- SQLite tables: `users`, `categories`, `inventory`, `activity`.
-- Passwords are stored using salted PBKDF2 hashes, rather than plaintext.
-- Login sessions, CSRF tokens on all write forms, role authorization and parameterized SQL queries.
+1. Install/start MySQL Server, and open MySQL Workbench.
+2. Run `database/schema.sql` to create the `hotel_inventory` database and its three tables.
+3. Download **MySQL Connector/J** and put the JDBC `.jar` into this project's `lib/` folder. Do not rename the file. The VS Code Java project settings include `lib/**/*.jar` on its classpath.
+4. Set the environment variables in your local Run Configuration or shell (not in a file committed to GitHub):
 
-## Testing
+   - `HOTEL_DB_MODE=mysql`
+   - `HOTEL_DB_URL=jdbc:mysql://localhost:3306/hotel_inventory`
+   - `HOTEL_DB_USER=<your MySQL user>`
+   - `HOTEL_DB_PASSWORD=<your MySQL password>`
 
-Run `python3 -m unittest -v test_app.py` from this folder. The tests use an isolated temporary database and a real local HTTP server; they do not change the application database.
+5. **For a local classroom demo only**, you may temporarily set `HOTEL_SEED_DEMO_USERS=true` on the **first** MySQL run to create the two sample accounts shown above if the user table is empty. Then remove this setting and change those passwords before using real data.
+6. Start `hotel.Main` again and verify the terminal shows `Database mode: MYSQL`.
+7. Add an item, restart the server and sign back in. The item should still be there. This verifies **persistent MySQL storage**, not just demo data.
 
-## Dates and milestones in Deliverable 6
+**Note:** MySQL Server and Connector/J are not bundled. The provided code compiles in demo mode without them, but MySQL mode requires your local MySQL installation and credentials.
 
-The original slide deck plans nine stages: Oct 30, Nov 3, Nov 7, Nov 12, Nov 16, Nov 20, Nov 23, Nov 26, and Nov 30, 2026. The bundled prototype illustrates those planned capabilities now. These dates are **planned academic milestones, not evidence of actual work completion on those dates**. Run acceptance tests and record completion dates as you implement and review each stage.
+## Demo workflow (what to show your professor)
 
-## Difference from the original deck
+| Webpage/action | Browser code | Java service | Storage method |
+|---|---|---|---|
+| Login | `login.html`, `js/login.js` | `AuthService.login` | `findUser` |
+| View/search inventory | `inventory.html`, `js/inventory.js` | `InventoryService.view` | `items` |
+| Update quantity | `inventory.html`, `js/inventory.js` | `InventoryService.update` | `updateQuantity` |
+| Low-stock list | `low-stock.html`, `js/low-stock.js` | `InventoryService.view` | `items` |
+| Manager add/edit item | `manage-items.html`, `js/manage-items.js` | `InventoryService.add/edit` | `addItem/editItem` |
+| Manager reports | `reports.html`, `js/reports.js` | `ReportService.summary` | `items` |
+| Employee accounts | `employees.html`, `js/employees.js` | `EmployeeService.create` | `addUser` |
 
-The earlier proposal explicitly specified **Java/JavaFX desktop + MySQL**. The latest request explicitly changes the project to **web-based**. This package implements a Python/SQLite web proof-of-concept rather than claiming it is the originally proposed JavaFX implementation. Check with the professor whether switching the technology stack is acceptable. The PowerPoint companion identifies this proposed change.
+Every browser request reaches **`Router.java`**, which calls a service. The service calls `Repository.java` operations, implemented by either `DemoRepository.java` or `MySqlRepository.java`.
 
-## GitHub upload
+**Permissions:** Staff can view/search/update stock and see low-stock items. Managers can also add/edit items, view reports, and create employee accounts. Manager-only APIs and pages check permissions on the Java server.
 
-Extract the ZIP to a project folder, confirm tests pass, and commit `app.py`, `test_app.py`, `README.md`, and `.gitignore` to the existing GitHub repository. **Do not commit `hotel_inventory.db`, `.env` files, or any real passwords.** The ZIP is not automatically uploaded to GitHub.
+## GitHub
+
+This ZIP is a finished *local project artifact*. It is **not automatically pushed to GitHub**. In VS Code, copy its contents into your existing cloned repository, review **Source Control → Changes**, commit, and **Push**. Do not commit passwords, `.env` files, database exports, or `*.jar` binaries.
+
+## Troubleshooting
+
+- **Cannot connect in Safari:** Open `Main.java` and run it; don't run `Router.java` or service classes individually. Use the printed address (ports 5000–5004 are attempted).
+- **`Open the whole project folder` error:** Open the top-level project folder, not `server` alone.
+- **`No suitable driver` / driver class not found:** Add MySQL Connector/J to `lib/` and VS Code classpath.
+- **Access denied for user:** Verify MySQL user/password and database privileges.
+- **Manager page forbidden:** Sign in with a manager account.

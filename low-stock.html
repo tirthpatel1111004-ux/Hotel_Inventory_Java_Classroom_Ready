@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Low Stock · Hotel Inventory
+  </title>
+  <link href="/css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <strong>
+    HOTEL INVENTORY MANAGEMENT SYSTEM
+   </strong>
+   <span id="welcome">
+   </span>
+  </header>
+  <nav>
+   <a href="/inventory">
+    View / Search / Update
+   </a>
+   <a href="/low-stock">
+    Low Stock
+   </a>
+   <a class="manager-only" href="/manage-items">
+    Add / Edit Items
+   </a>
+   <a class="manager-only" href="/reports">
+    Reports
+   </a>
+   <a class="manager-only" href="/employees">
+    Employee Accounts
+   </a>
+   <a href="#" onclick="logout();return false">
+    Logout
+   </a>
+  </nav>
+  <main>
+   <section class="panel">
+    <h2>
+     Low Stock Items
+    </h2>
+    <p>
+     Items at or below the minimum quantity.
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        ID
+       </th>
+       <th>
+        Item
+       </th>
+       <th>
+        Category
+       </th>
+       <th>
+        Qty
+       </th>
+       <th>
+        Minimum
+       </th>
+       <th>
+        Status
+       </th>
+      </tr>
+     </thead>
+     <tbody id="inventory-rows">
+     </tbody>
+    </table>
+    <p class="message" id="message">
+    </p>
+   </section>
+   <p class="muted">
+    Database:
+    <span id="database-mode">
+     Checking...
+    </span>
+   </p>
+  </main>
+  <script src="/js/common.js">
+  </script>
+  <script defer="" src="/js/low-stock.js">
+  </script>
+ </body>
+</html>
+
