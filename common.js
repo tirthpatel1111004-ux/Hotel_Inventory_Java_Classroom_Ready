@@ -26,7 +26,7 @@ async function requireLogin(manager = false) {
     try {
         const me = await api('/api/me');
         if (manager && me.role !== 'manager') {
-            location.href = '/inventory';
+            location.href = '/dashboard';
             return null;
         }
         document.getElementById('welcome').textContent = me.employeeId + ' (' + me.role + ')';
@@ -48,3 +48,10 @@ async function logout() {
 function row(item) {
     return `<tr><td>${item.id}</td><td>${escapeText(item.name)}</td><td>${escapeText(item.category)}</td><td>${item.quantity}</td><td>${item.minimumQty}</td><td class="${item.low ? 'low' : 'ok'}">${item.low ? 'LOW' : 'OK'}</td></tr>`;
 }
+
+document.querySelectorAll('nav a').forEach(link => {
+    if (location.pathname.replace('.html', '') === link.getAttribute('href')) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+    }
+});

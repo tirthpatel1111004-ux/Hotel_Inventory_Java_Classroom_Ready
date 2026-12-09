@@ -222,7 +222,7 @@ public class Router {
                 sendCsv(x,"activity.csv",csv.toString());
             } else {
                 StringBuilder csv = new StringBuilder("ID,Item,Category,Quantity,Minimum,Status\r\n");
-                for (Repository.Item i : repository.items()) csv.append(csvRow(i.id(),i.name(),i.category(),i.quantity(),i.minimumQty(),i.quantity()<=i.minimumQty()?"LOW":"OK"));
+                for (Repository.Item i : repository.items()) csv.append(csvRow(i.id(),i.name(),i.category(),i.quantity(),i.minimumQty(),(i.quantity()==0 || i.quantity()<i.minimumQty())?"LOW":"OK"));
                 sendCsv(x,"inventory.csv",csv.toString());
             }
             return;
