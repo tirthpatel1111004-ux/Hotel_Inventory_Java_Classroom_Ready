@@ -1,10 +1,10 @@
 # START HERE — Hotel Inventory Website
 
-This is the same Java web app, with a VS Code task that does not use the crashing Java Language Support extension to run the server.
+This is the updated Java web app, with a VS Code task that does not use the crashing Java Language Support extension to run the server.
 
 ## In VS Code (recommended)
 
-1. Extract the ZIP. Open the **Hotel_Inventory_Java_Easy_Start** folder (not `client` or `server`) in VS Code.
+1. Extract the ZIP. Open the **Hotel_Inventory_Advanced** folder (not `client` or `server`) in VS Code.
 2. Choose **Terminal → Run Task... → Start Hotel Inventory Website**.
 3. Leave the integrated terminal open. It compiles all Java source files and starts `hotel.Main`.
 4. In Safari open the URL printed after **OPEN IN SAFARI**. Normally this is `http://localhost:5000`, but port 5001–5004 may be selected automatically.
@@ -28,3 +28,5 @@ Demo mode works without MySQL, but inventory updates are temporary. To demonstra
 ## What to show in class
 
 `client/` holds HTML/CSS/JS. `server/src/hotel/Main.java` starts the Java HTTP server; `Router.java` maps webpage requests to services; `inventory/InventoryService.java` handles stock; `data/MySqlRepository.java` contains SQL. `database/schema.sql` defines tables. See DEMO_GUIDE.md for the full walkthrough.
+
+After login, use the left sidebar to open each feature. Click Back to Dashboard on any feature page.

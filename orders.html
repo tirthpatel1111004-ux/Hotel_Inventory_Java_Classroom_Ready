@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Stock Orders · Hotel Inventory</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="workspace">
+  <header>
+    <strong>HOTEL INVENTORY MANAGEMENT SYSTEM</strong>
+    <span id="welcome"></span>
+  </header>
+  <nav aria-label="Main navigation">
+    <div class="brand">HOTEL <span>INVENTORY</span></div>
+    <small>WORKSPACE</small>
+    <a href="/dashboard">Main Dashboard</a>
+    <a href="/inventory">View Inventory</a>
+    <a href="/search">Search Inventory</a>
+    <a href="/quantity">Update Quantity</a>
+    <a href="/low-stock">Low Stock</a>
+    <small class="manager-only" hidden>MANAGEMENT</small>
+    <a class="manager-only" hidden href="/manage-items">Add / Edit Items</a>
+    <a class="manager-only" hidden href="/reports">Inventory Reports</a>
+    <a class="manager-only" hidden href="/employees">Employee Accounts</a>
+    <a class="manager-only" hidden href="/activity">Activity History</a>
+    <a class="manager-only" hidden href="/orders">Stock Orders</a>
+    <button class="logout" onclick="logout()">Sign Out</button>
+  </nav>
+  <main>
+    <a class="back" href="/dashboard">← Back to Dashboard</a>
+    <div class="intro"><p class="eyebrow">REPLENISHMENT</p><h1>Stock Orders</h1><p>Create and track internal supplier orders. Stock increases only when delivery is confirmed.</p></div>
+    <div class="stats" id="order-stats"></div>
+    <section class="panel">
+      <h2>Create replenishment order</h2>
+      <form id="order-form">
+        <label>Low or empty item<select name="itemId" required></select></label>
+        <p class="stock-preview" id="order-preview"></p>
+        <label>Order quantity<input name="quantity" type="number" min="1" max="2147483647" required></label>
+        <label>Supplier name<input name="supplier" maxlength="120" required placeholder="Enter supplier"></label>
+        <button type="submit">Create order</button>
+      </form>
+      <p id="message" role="status"></p>
+      <p class="muted">Internal order record only. Send the order to your supplier separately.</p>
+    </section>
+    <section class="panel"><h2>Order history</h2><label>Status<select id="order-filter"><option value="">All orders</option><option>OPEN</option><option>RECEIVED</option><option>CANCELLED</option></select></label>
+      <div class="order-table"><table><thead><tr><th>Order</th><th>Item</th><th>Units</th><th>Supplier</th><th>Status</th><th>Created by / date</th><th>Action</th></tr></thead><tbody id="order-rows"></tbody></table></div>
+    </section>
+    <p class="muted">Database: <span id="database-mode">Checking...</span></p>
+  </main>
+  <script src="/js/common.js"></script>
+  <script defer src="/js/orders.js"></script>
+</body>
+</html>

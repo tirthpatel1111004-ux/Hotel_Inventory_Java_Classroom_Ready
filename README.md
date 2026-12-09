@@ -44,7 +44,7 @@ This is a **web application**, **not JavaFX**, and does not use Node.js or Pytho
 ## MySQL mode — persistent records
 
 1. Install/start MySQL Server, and open MySQL Workbench.
-2. Run `database/schema.sql` to create the `hotel_inventory` database and its three tables.
+2. Run `database/schema.sql` to create the `hotel_inventory` database and its four tables (including activity history).
 3. Download **MySQL Connector/J** and put the JDBC `.jar` into this project's `lib/` folder. Do not rename the file. The VS Code Java project settings include `lib/**/*.jar` on its classpath.
 4. Set the environment variables in your local Run Configuration or shell (not in a file committed to GitHub):
 
@@ -64,8 +64,8 @@ This is a **web application**, **not JavaFX**, and does not use Node.js or Pytho
 | Webpage/action | Browser code | Java service | Storage method |
 |---|---|---|---|
 | Login | `login.html`, `js/login.js` | `AuthService.login` | `findUser` |
-| View/search inventory | `inventory.html`, `js/inventory.js` | `InventoryService.view` | `items` |
-| Update quantity | `inventory.html`, `js/inventory.js` | `InventoryService.update` | `updateQuantity` |
+| View/search inventory | `inventory.html` / `search.html`, `js/inventory.js` | `InventoryService.view` | `items` |
+| Update quantity | `quantity.html`, `js/inventory.js` | `InventoryService.update` | `updateQuantity` |
 | Low-stock list | `low-stock.html`, `js/low-stock.js` | `InventoryService.view` | `items` |
 | Manager add/edit item | `manage-items.html`, `js/manage-items.js` | `InventoryService.add/edit` | `addItem/editItem` |
 | Manager reports | `reports.html`, `js/reports.js` | `ReportService.summary` | `items` |
@@ -73,7 +73,7 @@ This is a **web application**, **not JavaFX**, and does not use Node.js or Pytho
 
 Every browser request reaches **`Router.java`**, which calls a service. The service calls `Repository.java` operations, implemented by either `DemoRepository.java` or `MySqlRepository.java`.
 
-**Permissions:** Staff can view/search/update stock and see low-stock items. Managers can also add/edit items, view reports, and create employee accounts. Manager-only APIs and pages check permissions on the Java server.
+**Permissions:** Staff can view/search/update stock and see low-stock items. Managers can also add/edit items, view reports, create employee accounts, review activity history and download CSV exports. Manager-only APIs and pages check permissions on the Java server.
 
 ## GitHub
 
@@ -86,3 +86,20 @@ This ZIP is a finished *local project artifact*. It is **not automatically pushe
 - **`No suitable driver` / driver class not found:** Add MySQL Connector/J to `lib/` and VS Code classpath.
 - **Access denied for user:** Verify MySQL user/password and database privileges.
 - **Manager page forbidden:** Sign in with a manager account.
+
+## November 30 project update
+
+- New dashboard with live counts, low-stock overview and quick actions.
+- Left navigation, separate View/Search/Update pages and Back to Dashboard links.
+- Manager activity history and CSV exports for activity and inventory.
+- Demo-mode integration checks passed. MySQL connection, persistence checks and full browser testing remain pending. Apply the updated schema before using MySQL.
+- Demo activity records, like inventory changes, reset on restart.
+
+## Advanced edition
+
+The November 30 updated project is the baseline. This edition adds inventory category/status filters, sorting, ten-item pagination, stock receiving/issuing with quantity preview, dashboard category and stock health charts, reorder-to-minimum suggestions and printable reports. It preserves all nine pages, role permissions, CSV exports and the original startup task. Stock receiving/issuing uses the existing absolute-quantity endpoint; the client checks for stale stock before submitting, but simultaneous writes are not atomic. Demo data resets when the server restarts. MySQL persistence and browser rendering on the user's Mac remain unverified.
+
+## Stock Orders extension
+Managers can open Stock Orders from the sidebar or use Order now in the dashboard recommendations or Low Stock page. An item is eligible when its stock is below minimum or zero. The suggested amount is the shortfall (at least one unit). Enter a supplier and quantity to create an internal order. Only one open order per item is allowed. Receiving an open order adds its entire quantity to stock exactly once; cancelling does not change inventory. Staff can see shortages but must contact a manager to order. Orders are not transmitted to suppliers automatically and there is no payment integration. Demo orders reset when the server stops. For MySQL, rerun database/schema.sql to create the new stock_orders table before launching. Live MySQL testing is still pending.
+
+Run tests/order_integration.py against a fresh demo server (or after demo_integration.py) to verify the order lifecycle. Use a new demo server for each repeated test run.

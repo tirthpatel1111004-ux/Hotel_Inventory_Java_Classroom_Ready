@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dashboard · Hotel Inventory</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="workspace">
+  <header>
+    <strong>HOTEL INVENTORY MANAGEMENT SYSTEM</strong>
+    <span id="welcome"></span>
+  </header>
+  <nav aria-label="Main navigation">
+    <div class="brand">HOTEL <span>INVENTORY</span></div>
+    <small>WORKSPACE</small>
+    <a href="/dashboard">Main Dashboard</a>
+    <a href="/inventory">View Inventory</a>
+    <a href="/search">Search Inventory</a>
+    <a href="/quantity">Update Quantity</a>
+    <a href="/low-stock">Low Stock</a>
+    <small class="manager-only" hidden>MANAGEMENT</small>
+    <a class="manager-only" hidden href="/manage-items">Add / Edit Items</a>
+    <a class="manager-only" hidden href="/reports">Inventory Reports</a>
+    <a class="manager-only" hidden href="/employees">Employee Accounts</a>
+    <a class="manager-only" hidden href="/activity">Activity History</a>
+    <a class="manager-only" hidden href="/orders">Stock Orders</a>
+    <button class="logout" onclick="logout()">Sign Out</button>
+  </nav>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">INVENTORY OPERATIONS</p>
+      <h1>Main Dashboard</h1>
+      <p>Monitor stock levels and manage hotel supplies from one workspace.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="analytics">
+      <section class="panel"><h2>Stock by category</h2><div id="category-chart"></div></section>
+      <section class="panel"><h2>Stock health</h2><div id="health-chart"></div><p class="status-note">Low stock includes items at or below their minimum.</p></section>
+    </div>
+    <section class="panel"><h2>Reorder recommendations</h2><p class="status-note">Suggested quantity to reach minimum stock (at least one unit for empty items).</p><table><thead><tr><th>Item</th><th>Available</th><th>Suggested units</th><th>Action</th></tr></thead><tbody id="reorder-rows"></tbody></table></section>
+    <section class="panel">
+      <h2>Quick Actions</h2>
+      <div class="actions">
+        <a href="/inventory">View Inventory <span>Browse all supplies →</span></a>
+        <a href="/search">Search Inventory <span>Find a specific item →</span></a>
+        <a href="/quantity">Update Quantity <span>Record stock changes →</span></a>
+        <a href="/low-stock">Low Stock <span>Review reorder needs →</span></a>
+        <a class="manager-only" hidden href="/manage-items">Add / Edit Items <span>Maintain item records →</span></a>
+        <a class="manager-only" hidden href="/reports">Inventory Reports <span>Review totals and export →</span></a>
+        <a class="manager-only" hidden href="/employees">Employee Accounts <span>Manage access →</span></a>
+        <a class="manager-only" hidden href="/activity">Activity History <span>Review recorded changes →</span></a>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Low Stock Overview</h2>
+      <table><thead><tr><th>ID</th><th>Item</th><th>Category</th><th>Qty</th><th>Minimum</th><th>Status</th></tr></thead>
+      <tbody id="low-rows"></tbody></table>
+      <p id="message" role="status"></p>
+    </section>
+    <p class="muted">Database: <span id="database-mode">Checking...</span></p>
+  </main>
+  <script src="/js/common.js"></script>
+  <script defer src="/js/dashboard.js"></script>
+</body>
+</html>

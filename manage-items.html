@@ -8,7 +8,7 @@
   </title>
   <link href="/css/style.css" rel="stylesheet"/>
  </head>
- <body>
+ <body class="workspace">
   <header>
    <strong>
     HOTEL INVENTORY MANAGEMENT SYSTEM
@@ -16,27 +16,24 @@
    <span id="welcome">
    </span>
   </header>
-  <nav>
-   <a href="/inventory">
-    View / Search / Update
-   </a>
-   <a href="/low-stock">
-    Low Stock
-   </a>
-   <a class="manager-only" href="/manage-items">
-    Add / Edit Items
-   </a>
-   <a class="manager-only" href="/reports">
-    Reports
-   </a>
-   <a class="manager-only" href="/employees">
-    Employee Accounts
-   </a>
-   <a href="#" onclick="logout();return false">
-    Logout
-   </a>
+  <nav aria-label="Main navigation">
+    <div class="brand">HOTEL <span>INVENTORY</span></div>
+    <small>WORKSPACE</small>
+    <a href="/dashboard">Main Dashboard</a>
+    <a href="/inventory">View Inventory</a>
+    <a href="/search">Search Inventory</a>
+    <a href="/quantity">Update Quantity</a>
+    <a href="/low-stock">Low Stock</a>
+    <small class="manager-only" hidden>MANAGEMENT</small>
+    <a class="manager-only" hidden href="/manage-items">Add / Edit Items</a>
+    <a class="manager-only" hidden href="/reports">Inventory Reports</a>
+    <a class="manager-only" hidden href="/employees">Employee Accounts</a>
+    <a class="manager-only" hidden href="/activity">Activity History</a>
+    <a class="manager-only" hidden href="/orders">Stock Orders</a>
+    <button class="logout" onclick="logout()">Sign Out</button>
   </nav>
   <main>
+   <a class="back" href="/dashboard">← Back to Dashboard</a>
    <section class="panel">
     <h2 id="form-title">
      Add Item

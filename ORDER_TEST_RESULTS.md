@@ -1,0 +1,2 @@
+# Stock orders integration checks
+Java compilation and JavaScript syntax checks passed. HTTP tests on a local demo server passed: existing nine-page regression suite, manager-only ordering, invalid quantities, healthy item rejection, duplicate open order rejection, inventory unchanged on creation, stock increase on receipt, duplicate receipt rejection, cancellation without stock change, reordering after cancellation, audit logging. Live MySQL and browser interaction testing were not performed.
